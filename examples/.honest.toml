@@ -1,0 +1,25 @@
+# Copy to the root of the repo being reviewed. Claude may not edit this file:
+# the hook blocks edits and the gate fails (CONFIG, not disputable) if a PR changes it.
+base = "main"            # branch the PR merges into
+max_rounds = 3           # review rounds before anything still open escalates to you
+max_diff_lines = 800     # bigger PRs fail the gate: too large to review safely (KISS)
+
+[evidence]               # run in order at a clean HEAD; every one must exit 0 before review starts
+build = "npm run build"
+lint = "npm run lint"
+test = "npm test"
+# Required when the Jira ticket has image attachments (designs). Must write PNGs to $HONEST_SCREENSHOT_DIR.
+# screenshots = "npx playwright test e2e/screenshots.spec.ts"
+
+[jira]
+base_url = "https://your-site.atlassian.net"   # or env JIRA_BASE_URL
+# ac_field = "customfield_10050"                # if ACs live in a custom field instead of the description
+
+# [models]                                      # defaults shown
+# requirements = "gpt-oss:20b"
+# quality = "gpt-oss:20b"
+# design = "gemma4:12b"
+
+# [ollama]
+# url = "http://localhost:11434"
+# num_ctx = 32768

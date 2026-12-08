@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "honest hook" }]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": ["Bash(honest review:*)", "Bash(honest respond:*)", "Bash(honest status:*)"],
+    "deny": ["Bash(honest rule:*)", "Edit(~/.honest/**)", "Write(~/.honest/**)", "Edit(**/.honest.toml)", "Write(**/.honest.toml)"]
+  }
+}
